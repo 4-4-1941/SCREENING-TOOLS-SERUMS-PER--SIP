@@ -432,7 +432,7 @@
             <!-- ===== PANTALLA 1: INICIO DE SESIÓN ===== -->
             <div id="authScreen">
                 <div class="disclaimer">
-                    <strong>🔒 Acceso restringido:</strong> Inicia sesión con tu cuenta de PRE SERUMS PERÚ para aplicar el tamizaje PHQ-9 y registrar el caso.
+                    <strong>🔒 Acceso restringido:</strong> Inicia sesión con tu cuenta profesional para aplicar el tamizaje PHQ-9 y registrar el caso.
                 </div>
                 <div class="form-caso">
                     <label class="campo-form">Correo electrónico
@@ -543,8 +543,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    const SUPABASE_URL = 'https://xcfdhwqjudzngvlssyeg.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjZmRod3FqdWR6bmd2bHNzeWVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ1NzI2MzIsImV4cCI6MjEwMDE0ODYzMn0.ecPJp_cv0adboEOKUIzWrwnxw5rqsL6TLRPUe6pXSJE';
+    const SUPABASE_URL = 'https://mznvjujrjababgvrprym.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im16bnZqdWpyamFiYWJndnJwcnltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyODQ4MDgsImV4cCI6MjEwMjg2MDgwOH0.MnQIVqT07fsEejlq8dlRVjvDWmzinI2hoVY_nmZqZkM';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let casoActual = null;
@@ -638,7 +638,7 @@
                 respuestas: respuestas
             });
             if (error) throw error;
-            if (notaGuardado) notaGuardado.innerHTML = '✅ Caso guardado en la base de datos SERUMS.';
+            if (notaGuardado) notaGuardado.innerHTML = '✅ Caso guardado.';
         } catch (e) {
             if (notaGuardado) notaGuardado.innerHTML = '⚠️ No se pudo guardar el caso (' + e.message + '). El resultado sigue siendo válido en pantalla.';
         }
@@ -834,13 +834,6 @@
         btnToolkit.onclick = () => location.href = 'toolkit.html';
         divResultado.appendChild(btnToolkit);
 
-        const btnTablero = document.createElement('button');
-        btnTablero.className = 'btn-form-primary';
-        btnTablero.style.marginTop = '8px';
-        btnTablero.style.background = '#0f2b44';
-        btnTablero.textContent = '📊 Volver al Tablero SERUMS';
-        btnTablero.onclick = () => location.href = 'https://4-4-1941.github.io/SERUM-APP/';
-        divResultado.appendChild(btnTablero);
 
         divResultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         guardarResultado(total, zonaTexto);
